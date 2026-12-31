@@ -513,8 +513,8 @@ Integration tests share one Postgres container and truncate tables before each t
 
 `/actuator/prometheus` exposes `carepulse_messages_sent_total{channel,status}`,
 `carepulse_journeys_completed_total`, `carepulse_journeys_suppressed_total`, `carepulse_dead_letter_depth`,
-`carepulse_journey_state{state}` and `carepulse_scheduler_run_seconds_*`. Alerts (`docs/alerts.yml`):
-dead letters present, scheduler average over 10s for 5m. Grafana dashboard is provisioned from `docs/grafana`.
+`carepulse_journey_state{state}` and `carepulse_scheduler_run_seconds_*`. Alerts (`observability/alerts.yml`):
+dead letters present, scheduler average over 10s for 5m. Grafana dashboard is provisioned from `observability/grafana`.
 
 ### Gotchas
 

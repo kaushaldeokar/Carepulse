@@ -36,7 +36,7 @@ carepulse:
     encryption-key: ${PII_ENCRYPTION_KEY:dev-only-pii-key-change-me}
   auth:
     staff-username: ${CAREPULSE_STAFF_USER:staff}
-    staff-password: ${CAREPULSE_STAFF_PASSWORD:change-me-staff-password}
+    staff-password: ${CAREPULSE_STAFF_PASSWORD:staff-password}
   scheduling:
     enabled: true
   scheduler:
@@ -46,7 +46,7 @@ carepulse:
     interval-ms: 1000
     batch-size: 50
   quiet-hours:
-    enabled: ${QUIET_HOURS_ENABLED:false}
+    enabled: ${QUIET_HOURS_ENABLED:true}
     start: "21:00"
     end: "08:00"
   provider:

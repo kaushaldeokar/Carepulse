@@ -37,8 +37,8 @@ services:
     ports:
       - "9090:9090"
     volumes:
-      - ./docs/prometheus.yml:/etc/prometheus/prometheus.yml:ro
-      - ./docs/alerts.yml:/etc/prometheus/alerts.yml:ro
+      - ./observability/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - ./observability/alerts.yml:/etc/prometheus/alerts.yml:ro
 
   grafana:
     image: grafana/grafana:10.4.0
@@ -47,8 +47,8 @@ services:
     environment:
       GF_SECURITY_ADMIN_PASSWORD: admin
     volumes:
-      - ./docs/grafana/provisioning:/etc/grafana/provisioning:ro
-      - ./docs/grafana/dashboards:/var/lib/grafana/dashboards:ro
+      - ./observability/grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./observability/grafana/dashboards:/var/lib/grafana/dashboards:ro
     depends_on:
       - prometheus
 
