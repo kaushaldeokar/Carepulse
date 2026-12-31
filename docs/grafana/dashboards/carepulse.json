@@ -1,0 +1,43 @@
+{
+  "title": "CarePulse",
+  "uid": "carepulse",
+  "schemaVersion": 39,
+  "version": 1,
+  "refresh": "5s",
+  "time": { "from": "now-15m", "to": "now" },
+  "panels": [
+    {
+      "id": 1, "type": "timeseries", "title": "Messages sent vs failed (per minute)",
+      "gridPos": { "x": 0, "y": 0, "w": 12, "h": 8 },
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "targets": [
+        { "refId": "A", "expr": "sum by (status) (increase(carepulse_messages_sent_total[1m]))", "legendFormat": "{{status}}" }
+      ]
+    },
+    {
+      "id": 2, "type": "timeseries", "title": "Journey states",
+      "gridPos": { "x": 12, "y": 0, "w": 12, "h": 8 },
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "targets": [
+        { "refId": "A", "expr": "carepulse_journey_state", "legendFormat": "{{state}}" }
+      ]
+    },
+    {
+      "id": 3, "type": "stat", "title": "Dead letters awaiting replay",
+      "gridPos": { "x": 0, "y": 8, "w": 8, "h": 6 },
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "targets": [ { "refId": "A", "expr": "carepulse_dead_letter_depth" } ],
+      "fieldConfig": { "defaults": { "thresholds": { "mode": "absolute", "steps": [
+        { "color": "green", "value": null }, { "color": "red", "value": 1 } ] } }, "overrides": [] }
+    },
+    {
+      "id": 4, "type": "timeseries", "title": "Scheduler run latency (avg, seconds)",
+      "gridPos": { "x": 8, "y": 8, "w": 16, "h": 6 },
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "targets": [
+        { "refId": "A", "expr": "rate(carepulse_scheduler_run_seconds_sum[1m]) / rate(carepulse_scheduler_run_seconds_count[1m])", "legendFormat": "avg" },
+        { "refId": "B", "expr": "carepulse_scheduler_run_seconds_max", "legendFormat": "max" }
+      ]
+    }
+  ]
+}

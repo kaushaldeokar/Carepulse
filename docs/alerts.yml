@@ -1,0 +1,18 @@
+groups:
+  - name: carepulse
+    rules:
+      - alert: DeadLettersPresent
+        expr: carepulse_dead_letter_depth > 0
+        for: 1m
+        labels:
+          severity: warning
+        annotations:
+          summary: "{{ $value }} undelivered message(s) in the dead-letter table awaiting replay"
+
+      - alert: SchedulerSlow
+        expr: rate(carepulse_scheduler_run_seconds_sum[5m]) / rate(carepulse_scheduler_run_seconds_count[5m]) > 10
+        for: 5m
+        labels:
+          severity: critical
+        annotations:
+          summary: "Journey scheduler runs average more than 10s"

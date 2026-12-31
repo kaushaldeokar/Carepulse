@@ -1,0 +1,2 @@
+Please confirm your appointment, {{firstName}}
+Hello {{firstName}} {{lastName}}, we have not heard back about your upcoming appointment. Please confirm it here: https://carepulse.example/confirm

@@ -1,0 +1,2 @@
+Your balance is due, {{firstName}}
+Hello {{firstName}} {{lastName}}, a balance on your account is due. Pay securely here: https://carepulse.example/pay

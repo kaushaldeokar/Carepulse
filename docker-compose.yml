@@ -1,0 +1,63 @@
+services:
+
+  postgres:
+    image: postgres:15
+    environment:
+      POSTGRES_DB: carepulse
+      POSTGRES_USER: carepulse
+      POSTGRES_PASSWORD: carepulse
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U carepulse"]
+      interval: 5s
+      retries: 10
+
+  carepulse:
+    build: .
+    ports:
+      - "${APP_PORT:-8080}:8080"
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/carepulse
+      SPRING_DATASOURCE_USERNAME: carepulse
+      SPRING_DATASOURCE_PASSWORD: carepulse
+      PII_ENCRYPTION_KEY: ${PII_ENCRYPTION_KEY:-K8gnSR1gf5yU4r+Rw9qIMAlX8pyErZEiIc4VjS1CW+SdHkPk4uobGq1S6Tvay}
+      JWT_SECRET: ${JWT_SECRET:-snsZmZJRA8J5yvmxn78rKs7oNKJgqgW8sDsY4U6ZJKk=}
+      CAREPULSE_STAFF_USER: ${CAREPULSE_STAFF_USER:-staff}
+      CAREPULSE_STAFF_PASSWORD: ${CAREPULSE_STAFF_PASSWORD:-staff-password}
+      QUIET_HOURS_ENABLED: ${QUIET_HOURS_ENABLED:-false}
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  prometheus:
+    image: prom/prometheus:v2.51.0
+    ports:
+      - "9090:9090"
+    volumes:
+      - ./docs/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - ./docs/alerts.yml:/etc/prometheus/alerts.yml:ro
+
+  grafana:
+    image: grafana/grafana:10.4.0
+    ports:
+      - "3000:3000"
+    environment:
+      GF_SECURITY_ADMIN_PASSWORD: admin
+    volumes:
+      - ./docs/grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./docs/grafana/dashboards:/var/lib/grafana/dashboards:ro
+    depends_on:
+      - prometheus
+
+  ui:
+    build: ./ui
+    ports:
+      - "${UI_PORT:-5173}:80"
+    depends_on:
+      - carepulse
+
+volumes:
+  pgdata:
